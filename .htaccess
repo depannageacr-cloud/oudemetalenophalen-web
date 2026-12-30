@@ -1,0 +1,8 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.oudemetalenophalen\.be$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://oudemetalenophalen.be%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
